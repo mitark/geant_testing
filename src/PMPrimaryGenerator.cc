@@ -13,17 +13,17 @@ PMPrimaryGenerator::PMPrimaryGenerator() {
     // Particle direction
     G4double px = 0.; // To-do: does this need units
     G4double py = 0.;
-    G4double pz = 0.;
+    G4double pz = 1.;
 
     G4ThreeVector mom(px, py, pz);
 
     // Particle type
     G4ParticleTable *particleTable = G4ParticleTable::GetParticleTable();
-    G4ParticleDefinition *particle = particleTable->FindParticle("e+"); // Finds a positron from the particletable
+    G4ParticleDefinition *particle = particleTable->FindParticle("gamma"); // Finds a gamma quantum from the particletable
 
     fParticleGun->SetParticlePosition(pos);
     fParticleGun->SetParticleMomentumDirection(mom);
-    fParticleGun->SetParticleEnergy(1. * GeV);
+    fParticleGun->SetParticleEnergy(1. * MeV);
     fParticleGun->SetParticleDefinition(particle);
 }
 

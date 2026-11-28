@@ -12,12 +12,20 @@
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 
+#include "G4VisAttributes.hh"
+#include "G4Color.hh"
+#include "G4SDManager.hh"
+
 class PMDetectorConstruction : public G4VUserDetectorConstruction {
     public:
         PMDetectorConstruction();
         virtual ~PMDetectorConstruction();
 
         virtual G4VPhysicalVolume *Construct();
+    
+    private:
+        G4LogicalVolume *logicDetector; // logicDetector should be accessible by other classes, here the PMSensitiveDetector object
+        virtual void ConstructSDandField();
 };
 
 #endif
